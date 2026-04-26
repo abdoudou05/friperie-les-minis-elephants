@@ -6,7 +6,7 @@ interface LayoutProps {
   description?: string
 }
 
-export const Layout = ({ children, title = 'Friperie les minis éléphants | Vêtements enfants et maternité', description = 'Friperie locale pour bébés, enfants et maternité à Repentigny / L\'Épiphanie. Des petits trésors à prix tout doux.' }: LayoutProps) => html`
+export const Layout = ({ children, title = 'Friperie les minis éléphants | Boutique de seconde main', description = 'Friperie locale pour bébés, enfants et maternité à Repentigny / L\'Épiphanie. Des trésors à prix tout doux pour les familles d\'ici.' }: LayoutProps) => html`
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -15,32 +15,29 @@ export const Layout = ({ children, title = 'Friperie les minis éléphants | Vê
   <title>${title}</title>
   <meta name="description" content="${description}">
   
-  <!-- SEO Local & Open Graph -->
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_CA">
   
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
-  <!-- Styles -->
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <header class="header">
     <div class="container">
       <a href="/" class="logo">
-        <img src="/assets/logo.png" alt="Logo Friperie les minis éléphants" width="40" height="40" />
+        <img src="/assets/logo.png" alt="Logo" width="48" height="48" />
         les minis éléphants
       </a>
       <nav class="nav">
-        <a href="#arrivages" class="nav-link">Arrivages</a>
-        <a href="#fonctionnement" class="nav-link">Comment ça marche</a>
-        <a href="#faq" class="nav-link">FAQ</a>
-        <a href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20éléphants" target="_blank" class="btn btn-primary">Nous écrire</a>
+        <a href="#galerie" class="nav-link">Dernières trouvailles</a>
+        <a href="#histoire" class="nav-link">Notre histoire</a>
+        <a href="#fonctionnement" class="nav-link">Comment acheter</a>
+        <a href="https://m.me/" target="_blank" class="btn btn-primary">Nous écrire</a>
       </nav>
     </div>
   </header>
@@ -52,21 +49,20 @@ export const Layout = ({ children, title = 'Friperie les minis éléphants | Vê
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>Friperie les minis éléphants</h3>
-          <p>Friperie locale pour bébés, enfants et maternité. Des petits trésors soigneusement sélectionnés pour les familles.</p>
+        <div class="footer-brand animate-on-scroll">
+          <h3>les minis éléphants</h3>
+          <p>La friperie locale qui grandit avec votre famille. Des trésors écoresponsables pour bébés, enfants et maternité.</p>
           <p>📍 Repentigny / L'Épiphanie, Québec</p>
         </div>
-        <div class="footer-links">
+        <div class="footer-links animate-on-scroll delay-1">
           <h4>Liens rapides</h4>
           <ul>
-            <li><a href="#arrivages">Derniers arrivages</a></li>
-            <li><a href="#fonctionnement">Comment commander</a></li>
-            <li><a href="#livraison">Livraison & Ramassage</a></li>
-            <li><a href="#faq">Questions fréquentes</a></li>
+            <li><a href="#galerie">Trouvailles</a></li>
+            <li><a href="#histoire">Notre histoire</a></li>
+            <li><a href="#fonctionnement">Comment ça marche</a></li>
           </ul>
         </div>
-        <div class="footer-links">
+        <div class="footer-links animate-on-scroll delay-2">
           <h4>Nous joindre</h4>
           <ul>
             <li><a href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20éléphants" target="_blank">Page Facebook</a></li>
@@ -85,6 +81,27 @@ export const Layout = ({ children, title = 'Friperie les minis éléphants | Vê
       Écrire sur Messenger
     </a>
   </div>
+
+  <script>
+    // Intersection Observer for scroll animations
+    document.addEventListener("DOMContentLoaded", () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
 </body>
 </html>
 `
