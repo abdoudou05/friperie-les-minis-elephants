@@ -6,100 +6,142 @@ interface LayoutProps {
   description?: string
 }
 
-export const Layout = ({ children, title = 'Friperie les minis éléphants | Boutique de seconde main', description = 'Friperie locale pour bébés, enfants et maternité à Repentigny / L\'Épiphanie. Des trésors à prix tout doux pour les familles d\'ici.' }: LayoutProps) => html`
+export const Layout = ({
+  children,
+  title = 'Friperie les minis éléphants | Seconde main pour familles à Repentigny',
+  description = 'Friperie pour bébés, enfants et maternité à Repentigny, Québec. Trouvailles inspectées, prix doux et réservation simple par message.',
+}: LayoutProps) => html`
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${title}</title>
   <meta name="description" content="${description}">
-  
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f6f67">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_CA">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  
+  <meta property="og:image" content="/assets/hero.png">
+  <link rel="icon" href="/assets/logo.png">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="container">
-      <a href="/" class="logo">
-        <img src="/assets/logo.png" alt="Logo" width="48" height="48" />
-        les minis éléphants
-      </a>
-      <nav class="nav">
-        <a href="#galerie" class="nav-link">Dernières trouvailles</a>
-        <a href="#histoire" class="nav-link">Notre histoire</a>
-        <a href="#fonctionnement" class="nav-link">Comment acheter</a>
-        <a href="https://m.me/" target="_blank" class="btn btn-primary">Nous écrire</a>
-      </nav>
-    </div>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header" aria-label="En-tête principal">
+    <a href="#accueil" class="brand" aria-label="Friperie les minis éléphants - accueil">
+      <img src="/assets/logo.png" alt="" width="44" height="44">
+      <span>Friperie les minis éléphants</span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#histoire">Histoire</a>
+      <a href="#trouvailles">Trouvailles</a>
+      <a href="#fonctionnement">Comment acheter</a>
+      <a href="#confidentialite">Confiance</a>
+    </nav>
+    <a class="header-cta" href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20%C3%A9l%C3%A9phants" target="_blank" rel="noopener noreferrer">Nous écrire</a>
   </header>
 
-  <main>
+  <main id="contenu">
     ${children}
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand animate-on-scroll">
-          <h3>les minis éléphants</h3>
-          <p>La friperie locale qui grandit avec votre famille. Des trésors écoresponsables pour bébés, enfants et maternité.</p>
-          <p>📍 Repentigny / L'Épiphanie, Québec</p>
-        </div>
-        <div class="footer-links animate-on-scroll delay-1">
-          <h4>Liens rapides</h4>
-          <ul>
-            <li><a href="#galerie">Trouvailles</a></li>
-            <li><a href="#histoire">Notre histoire</a></li>
-            <li><a href="#fonctionnement">Comment ça marche</a></li>
-          </ul>
-        </div>
-        <div class="footer-links animate-on-scroll delay-2">
-          <h4>Nous joindre</h4>
-          <ul>
-            <li><a href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20éléphants" target="_blank">Page Facebook</a></li>
-            <li><a href="https://m.me/" target="_blank">Messenger</a></li>
-          </ul>
-        </div>
+    <div class="footer-top">
+      <div>
+        <img src="/assets/logo.png" alt="" width="52" height="52">
+      <h2>Friperie les minis éléphants</h2>
+        <p>Seconde main pour bébés, enfants et maternité dans le secteur de Repentigny, Québec.</p>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; ${new Date().getFullYear()} Friperie les minis éléphants. Tous droits réservés.</p>
-      </div>
+      <nav aria-label="Liens de pied de page">
+        <a href="#trouvailles">Voir les trouvailles</a>
+        <a href="#fonctionnement">Comment acheter</a>
+        <a href="#confidentialite">Confidentialité</a>
+        <a href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20%C3%A9l%C3%A9phants" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; ${new Date().getFullYear()} Friperie les minis éléphants. Tous droits réservés.</p>
+      <p>Site sans témoins de profilage, sans compte client et sans paiement en ligne.</p>
     </div>
   </footer>
 
-  <div class="sticky-mobile-cta">
-    <a href="https://m.me/" target="_blank" class="btn btn-messenger">
-      Écrire sur Messenger
-    </a>
+  <div class="mobile-cta">
+    <a class="btn btn-primary" href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20%C3%A9l%C3%A9phants" target="_blank" rel="noopener noreferrer">Écrire à la boutique</a>
   </div>
 
   <script>
-    // Intersection Observer for scroll animations
-    document.addEventListener("DOMContentLoaded", () => {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+    document.addEventListener('DOMContentLoaded', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealItems = document.querySelectorAll('.reveal');
+
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16 });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+
+      const chips = document.querySelectorAll('.filter-chip');
+      const items = document.querySelectorAll('.gallery-item');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+          chips.forEach((button) => button.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          items.forEach((item) => {
+            const visible = filter === 'Tous' || item.getAttribute('data-tag') === filter;
+            item.toggleAttribute('hidden', !visible);
+          });
         });
-      }, {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
       });
 
-      document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        observer.observe(el);
+      const lightbox = document.querySelector('.lightbox');
+      const lightboxImage = document.querySelector('.lightbox img');
+      const closeLightbox = document.querySelector('.lightbox-close');
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          const src = item.getAttribute('data-src');
+          if (!src || !lightbox || !lightboxImage) return;
+          lightboxImage.setAttribute('src', src);
+          lightboxImage.setAttribute('alt', item.getAttribute('aria-label') || 'Trouvaille');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('has-lightbox');
+          closeLightbox && closeLightbox.focus();
+        });
       });
+
+      const close = () => {
+        if (!lightbox) return;
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('has-lightbox');
+      };
+
+      closeLightbox && closeLightbox.addEventListener('click', close);
+      lightbox && lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) close();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') close();
+      });
+
+      const mobileCta = document.querySelector('.mobile-cta');
+      const updateMobileCta = () => {
+        if (!mobileCta) return;
+        mobileCta.classList.toggle('is-visible', window.scrollY > Math.min(720, window.innerHeight * 0.75));
+      };
+      updateMobileCta();
+      window.addEventListener('scroll', updateMobileCta, { passive: true });
     });
   </script>
 </body>

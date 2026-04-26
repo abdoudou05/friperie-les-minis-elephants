@@ -1,134 +1,209 @@
 import { Layout } from './components/Layout'
-import { html } from 'hono/html'
+
+const photos = Array.from({ length: 40 }, (_, i) => {
+  const num = (i + 1).toString().padStart(3, '0')
+  return {
+    src: `/assets/photos/photo_${num}.jpg`,
+    tag: i % 5 === 0 ? 'Maternité' : i % 3 === 0 ? 'Bébé' : 'Enfants',
+    alt: `Article de seconde main pour famille - photo ${i + 1}`,
+  }
+})
+
+const featuredPhotos = [
+  { src: '/assets/photos/photo_005.jpg', label: 'Manteau doux', meta: '3-6 mois' },
+  { src: '/assets/photos/photo_022.jpg', label: 'Lot coordonné', meta: 'Enfants' },
+  { src: '/assets/photos/photo_030.jpg', label: 'Coup de coeur', meta: 'Maternité' },
+  { src: '/assets/photos/photo_039.jpg', label: 'Mini essentiel', meta: 'Bébé' },
+]
 
 export const Home = () => {
-  // Generate array for the 40 photos
-  const photos = Array.from({ length: 40 }, (_, i) => {
-    const num = (i + 1).toString().padStart(3, '0');
-    return `/assets/photos/photo_${num}.jpg`;
-  });
-
   return (
     <Layout>
-      {/* Premium Hero Section */}
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-content animate-on-scroll">
-            <span class="badge">Boutique de seconde main écoresponsable</span>
-            <h1>Habiller vos minis n'a jamais été aussi <span>doux</span>.</h1>
-            <p>Une friperie chaleureuse et locale pour bébés, enfants et maternité, située au cœur de Repentigny et L'Épiphanie.</p>
-            <div class="hero-buttons">
-              <a href="#galerie" class="btn btn-primary">Découvrir les trésors</a>
-              <a href="#histoire" class="btn btn-secondary">Notre mission</a>
+      <section class="hero" id="accueil" aria-labelledby="hero-title">
+        <div class="hero-shell">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Friperie locale pour familles à Repentigny</p>
+            <h1 id="hero-title">
+              Des vêtements qui ont déjà une histoire.
+              <span>Prêts pour la vôtre.</span>
+            </h1>
+            <p class="hero-lede">
+              Une sélection de seconde main pour bébés, enfants et maternité, inspectée avec soin pour aider les parents à acheter mieux, moins cher et plus local.
+            </p>
+            <div class="hero-actions" aria-label="Actions principales">
+              <a class="btn btn-primary" href="#trouvailles">Voir les trouvailles</a>
+              <a class="btn btn-secondary" href="#fonctionnement">Comment acheter</a>
             </div>
-          </div>
-          <div class="hero-collage animate-on-scroll delay-2">
-            <img src="/assets/photos/photo_005.jpg" alt="Vêtements" class="organic-img img-1" />
-            <img src="/assets/photos/photo_014.jpg" alt="Accessoires" class="organic-img img-2" />
-            <img src="/assets/photos/photo_022.jpg" alt="Détail" class="organic-img img-3" />
-          </div>
-        </div>
-      </section>
-
-      {/* Story / About Section */}
-      <section id="histoire" class="section story">
-        <div class="container">
-          <div class="story-grid">
-            <div class="story-image animate-on-scroll">
-              <img src="/assets/photos/photo_030.jpg" alt="Boutique les minis éléphants" />
-            </div>
-            <div class="story-text animate-on-scroll delay-1">
-              <h2>Plus qu'une friperie, une histoire de famille.</h2>
-              <p>Chaque enfant grandit à son rythme, étape par étape, comme un petit éléphant. Mais on le sait tous : ils grandissent incroyablement vite ! C'est ainsi qu'est née la <strong>Friperie les minis éléphants</strong>.</p>
-              <p>Notre mission ? Offrir aux familles de Repentigny, L'Épiphanie et des environs une sélection soigneuse de vêtements et d'articles de seconde main d'une propreté irréprochable.</p>
-              <p>On croit fermement qu'il est possible d'être écoresponsable et d'économiser, tout en offrant ce qu'il y a de plus beau pour nos enfants et pour les futures mamans. Un projet communautaire, humain, et fait avec le cœur.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section class="features">
-        <div class="container">
-          <div class="features-grid">
-            <div class="feature-card animate-on-scroll">
-              <div class="feature-icon">✨</div>
-              <h3>Sélection soignée</h3>
-              <p>Des articles de seconde main propres, inspectés et présentés comme en boutique. Que du beau et du bon.</p>
-            </div>
-            <div class="feature-card animate-on-scroll delay-1">
-              <div class="feature-icon">💰</div>
-              <h3>Prix accessibles</h3>
-              <p>Habiller les enfants coûte cher. Nous offrons une alternative abordable pour alléger le budget familial.</p>
-            </div>
-            <div class="feature-card animate-on-scroll delay-2">
-              <div class="feature-icon">🌱</div>
-              <h3>Écoresponsable</h3>
-              <p>Donner une deuxième vie aux vêtements est un choix logique et d'avenir pour la planète.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Dynamic Masonry Gallery */}
-      <section id="galerie" class="section gallery">
-        <div class="container">
-          <div class="section-header animate-on-scroll">
-            <h2>Nos dernières trouvailles</h2>
-            <p>Voici un aperçu de ce qui vous attend. Notre inventaire tourne très rapidement. Voyez un coup de cœur ? Écrivez-nous !</p>
-          </div>
-          
-          <div class="masonry-grid">
-            {photos.map((photo, index) => (
-              <div class="masonry-item animate-on-scroll" style={`transition-delay: ${(index % 4) * 0.1}s`}>
-                <img src={photo} alt="Article de la friperie" loading="lazy" />
-                <div class="masonry-overlay">
-                  <span>Demander sur Messenger</span>
-                </div>
+            <dl class="hero-facts" aria-label="Points forts de la boutique">
+              <div>
+                <dt>Bébés</dt>
+                <dd>Naissance à petits pas</dd>
               </div>
+              <div>
+                <dt>Enfants</dt>
+                <dd>Pièces propres et pratiques</dd>
+              </div>
+              <div>
+                <dt>Maternite</dt>
+                <dd>Confort pour futures mamans</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="product-wall reveal delay-1" aria-label="Apercu de trouvailles en boutique">
+            <div class="wall-note">Repentigny, Québec</div>
+            {featuredPhotos.map((item, index) => (
+              <article class={`product-tile tile-${index + 1}`}>
+                <img src={item.src} alt={item.label} />
+                <div>
+                  <strong>{item.label}</strong>
+                  <span>{item.meta}</span>
+                </div>
+              </article>
             ))}
           </div>
+        </div>
+        <div class="quick-band" aria-label="Resume du fonctionnement">
+          <a href="#qualite"><span>01</span>Sélection inspectée</a>
+          <a href="#trouvailles"><span>02</span>Prix doux</a>
+          <a href="#visite"><span>03</span>Ramassage local</a>
+        </div>
+      </section>
 
-          <div class="text-center" style="margin-top: 60px;">
-            <a href="https://m.me/" target="_blank" class="btn btn-primary animate-on-scroll">Contacter pour réserver</a>
+      <section class="section story" id="histoire" aria-labelledby="story-title">
+        <div class="split-layout">
+          <div class="story-media reveal">
+              <img src="/assets/hero.png" alt="Articles doux pour enfants et familles" loading="lazy" />
+            <p>Une friperie pensée pour les vrais rythmes de famille: les poussées de croissance, les saisons qui changent et les budgets qui respirent.</p>
+          </div>
+          <div class="story-copy reveal delay-1">
+            <p class="eyebrow">Bébés · Enfants · Maternité</p>
+            <h2 id="story-title">Une boutique de quartier, avec l'oeil d'un parent.</h2>
+            <p>
+              Les minis grandissent vite. La Friperie les minis éléphants donne une seconde vie aux vêtements et articles utiles, sans demander aux familles de choisir entre qualité, budget et conscience écologique.
+            </p>
+            <p>
+              Chaque trouvaille est présentée simplement: vous voyez ce qui est disponible, vous nous écrivez, on valide l'article, puis on coordonne le ramassage local ou l'expédition lorsque possible.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="fonctionnement" class="section how-it-works">
-        <div class="container">
-          <div class="section-header animate-on-scroll">
-            <h2>Comment magasiner avec nous ?</h2>
-            <p>Un fonctionnement simple, humain et flexible pour les parents occupés.</p>
+      <section class="section quality" id="qualite" aria-labelledby="quality-title">
+        <div class="section-kicker">Pourquoi les parents reviennent</div>
+        <h2 id="quality-title">Tout ce qui rassure avant de se déplacer.</h2>
+        <div class="quality-grid">
+          <article>
+            <span aria-hidden="true">✓</span>
+            <h3>Articles vérifiés</h3>
+            <p>Les pièces sont triées pour la propreté, l'état général et l'utilité au quotidien.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">$</span>
+            <h3>Prix accessibles</h3>
+            <p>Une alternative locale pour habiller les enfants sans faire exploser le budget familial.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">↻</span>
+            <h3>Inventaire vivant</h3>
+            <p>Les trouvailles changent souvent. Le meilleur réflexe reste de demander la disponibilité.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">⌂</span>
+            <h3>Près de chez vous</h3>
+            <p>Service local dans le secteur de Repentigny avec coordination simple par message.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section finds" id="trouvailles" aria-labelledby="finds-title">
+        <div class="finds-head">
+          <div>
+            <p class="eyebrow">Aperçu de l'inventaire</p>
+            <h2 id="finds-title">Des morceaux qui partent vite, classés pour scanner vite.</h2>
           </div>
-          
-          <div class="steps">
-            <div class="step animate-on-scroll">
-              <div class="step-number">1</div>
-              <div class="step-content">
-                <h3>Repérez vos coups de cœur</h3>
-                <p>Dans notre galerie ci-dessus ou sur notre page Facebook, trouvez ce qui vous plaît pour bébé, enfant ou maternité.</p>
-              </div>
-            </div>
-            <div class="step animate-on-scroll">
-              <div class="step-number">2</div>
-              <div class="step-content">
-                <h3>Contactez-nous sur Messenger</h3>
-                <p>Envoyez-nous la photo ou la description. On jase, on valide la disponibilité et on réserve vos trouvailles.</p>
-              </div>
-            </div>
-            <div class="step animate-on-scroll">
-              <div class="step-number">3</div>
-              <div class="step-content">
-                <h3>Ramassage ou livraison</h3>
-                <p>Ramassez localement (Repentigny/L'Épiphanie) ou profitez de notre service d'expédition. Facile et sans tracas !</p>
-              </div>
-            </div>
+          <div class="filter-bar" aria-label="Filtrer les trouvailles">
+            <button class="filter-chip is-active" type="button" data-filter="Tous">Tous</button>
+            <button class="filter-chip" type="button" data-filter="Bébé">Bébé</button>
+            <button class="filter-chip" type="button" data-filter="Enfants">Enfants</button>
+            <button class="filter-chip" type="button" data-filter="Maternité">Maternité</button>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          {photos.map((photo, index) => (
+            <button class={`gallery-item size-${(index % 7) + 1}`} type="button" data-tag={photo.tag} data-src={photo.src} aria-label={`Agrandir ${photo.alt}`}>
+              <img src={photo.src} alt={photo.alt} loading="lazy" />
+              <span>{photo.tag}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section class="section process" id="fonctionnement" aria-labelledby="process-title">
+        <div class="process-card">
+          <div>
+            <p class="eyebrow">Comment ça marche</p>
+            <h2 id="process-title">Simple, humain, sans panier compliqué.</h2>
+            <p>
+              Le site est votre vitrine. La réservation se fait par message afin de confirmer l'article, l'état, le prix et la meilleure façon de récupérer votre commande.
+            </p>
+          </div>
+          <ol class="process-steps">
+            <li>
+              <span>1</span>
+              <strong>Repérez vos coups de coeur</strong>
+              <p>Parcourez la galerie et notez les photos qui vous intéressent.</p>
+            </li>
+            <li>
+              <span>2</span>
+              <strong>Écrivez-nous</strong>
+              <p>Envoyez la photo sur Messenger ou Facebook pour confirmer la disponibilité.</p>
+            </li>
+            <li>
+              <span>3</span>
+              <strong>Récupérez localement</strong>
+              <p>On coordonne le ramassage dans le secteur de Repentigny ou l'expédition lorsque possible.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section visit" id="visite" aria-labelledby="visit-title">
+        <div class="visit-panel">
+          <div>
+            <p class="eyebrow">Avant la visite</p>
+            <h2 id="visit-title">Un petit message, et on vous guide.</h2>
+            <p>
+              Pour éviter les déplacements inutiles, confirmez toujours la disponibilité, les heures et les détails de ramassage avant de passer. Les informations finales sont partagées directement avec vous par message.
+            </p>
+          </div>
+          <div class="visit-actions">
+            <a class="btn btn-primary" href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20%C3%A9l%C3%A9phants" target="_blank" rel="noopener noreferrer">Ouvrir Facebook</a>
+            <a class="btn btn-secondary" href="#trouvailles">Revoir la galerie</a>
           </div>
         </div>
       </section>
 
+      <section class="section compliance" id="confidentialite" aria-labelledby="privacy-title">
+        <div class="compliance-grid">
+          <div>
+            <p class="eyebrow">Confidentialité et confiance</p>
+            <h2 id="privacy-title">Clair, sobre et respectueux de votre vie privée.</h2>
+          </div>
+          <div class="policy-list">
+            <p>Ce site ne contient pas de formulaire, de compte client, de paiement en ligne, de pixel publicitaire ni de témoins de profilage.</p>
+            <p>Les demandes se font sur Facebook ou Messenger; leurs propres politiques s'appliquent lorsque vous quittez ce site.</p>
+            <p>Les communications commerciales doivent rester basées sur votre consentement et inclure un moyen de vous désabonner si une infolettre est ajoutée plus tard.</p>
+            <p>Le contenu public est en français pour servir les familles du Québec.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="lightbox" aria-hidden="true" role="dialog" aria-label="Apercu de la trouvaille">
+        <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
+        <img src="/assets/photos/photo_001.jpg" alt="" />
+        <a class="btn btn-primary" href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20%C3%A9l%C3%A9phants" target="_blank" rel="noopener noreferrer">Demander cette trouvaille</a>
+      </div>
     </Layout>
   )
 }
