@@ -32,16 +32,22 @@ export const Layout = ({
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header" aria-label="En-tête principal">
     <a href="#accueil" class="brand" aria-label="Friperie les minis éléphants - accueil">
-      <img src="/assets/logo.png" alt="" width="44" height="44">
-      <span>Friperie les minis éléphants</span>
+      <img src="/assets/logo.png" alt="" width="72" height="72">
+      <span>Friperie<br>les minis éléphants</span>
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
-      <a href="#histoire">Histoire</a>
-      <a href="#trouvailles">Trouvailles</a>
+      <a class="is-active" href="#accueil">Accueil</a>
+      <a href="#trouvailles">Nouveautés</a>
+      <a href="#trouvailles">Bébés</a>
+      <a href="#trouvailles">Enfants</a>
+      <a href="#trouvailles">Maternité</a>
+      <a href="#histoire">À propos</a>
       <a href="#fonctionnement">Comment acheter</a>
-      <a href="#confidentialite">Confiance</a>
     </nav>
-    <a class="header-cta" href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20%C3%A9l%C3%A9phants" target="_blank" rel="noopener noreferrer">Nous écrire</a>
+    <div class="header-tools">
+      <a class="location-link" href="#visite" aria-label="Secteur desservi">⌖ <span>Repentigny, Québec</span></a>
+      <a class="icon-link" href="https://www.facebook.com/search/top?q=Friperie%20les%20minis%20%C3%A9l%C3%A9phants" target="_blank" rel="noopener noreferrer" aria-label="Nous écrire">♡</a>
+    </div>
   </header>
 
   <main id="contenu">
