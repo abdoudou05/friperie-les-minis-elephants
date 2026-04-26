@@ -2,5 +2,5 @@ name = "friperie-les-minis-elephants"
 main = "src/index.tsx"
 compatibility_date = "2024-04-05"
 
-[site]
-bucket = "./public"
+[assets]
+directory = "./public"
